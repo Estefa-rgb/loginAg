@@ -113,6 +113,15 @@ input::placeholder {
   color: #a1a9be;
 }
 
+.input-wrapper:has(input.ng-invalid.ng-touched) {
+  border-color: #ff4d4f;
+  box-shadow: 0 0 0 3px rgba(255, 77, 79, 0.12);
+}
+
+.input-wrapper:has(input.ng-invalid.ng-touched) .input-icon {
+  color: #ff4d4f;
+}
+
 .toggle-password {
   border: 0;
   background: transparent;

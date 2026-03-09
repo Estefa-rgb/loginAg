@@ -1,17 +1,31 @@
 <div class="layout">
     <mat-toolbar class="header">
-            <!-- <header class="header" > -->
-             <button (click)="logout()">Cerrar sesión</button>
-            <!-- <span>Sistema</span> -->
+        <!-- <header class="header" > -->
+        <!-- <button (click)="logout()">Cerrar sesión</button> -->
+        <!-- <span>Sistema</span> -->
 
-            <!-- <span class="spacer"></span> -->
+        <!-- <span class="spacer"></span> -->
 
-            <div class="avatar">
-                {{ currentUserInitials() }}
-            </div>
+        <div class="avatar"  [matMenuTriggerFor]="userMenu">
+            {{ currentUserInitials() }}
+        </div>
 
         <!-- </header> -->
-        </mat-toolbar>
+    </mat-toolbar>
+    <!-- MENU -->
+    <mat-menu #userMenu="matMenu">
+
+        <button mat-menu-item disabled>
+            <mat-icon>person</mat-icon>
+            <span>{{currentUserName()}}</span>
+        </button>
+
+        <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Cerrar sesión</span>
+        </button>
+
+    </mat-menu>
     <aside class="sidebar">
         <app-sidebarmenu></app-sidebarmenu>
     </aside>
