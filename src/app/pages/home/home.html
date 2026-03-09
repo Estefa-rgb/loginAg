@@ -1,0 +1,8 @@
+<main>
+    <section>
+        <h2>Home protegido</h2>
+        <p>Bienvenido, {{auth.currentUser()?.name}}</p>
+        <p>Email: {{auth.currentUser()?.email}}</p>
+        <button (click)="logout()">Cerrar sesion</button>
+    </section>
+</main>
