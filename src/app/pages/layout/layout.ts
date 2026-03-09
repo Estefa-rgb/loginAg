@@ -2,13 +2,14 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { Sidebarmenu } from '../../shared/sidebarmenu/sidebarmenu';
 import { AuthService } from '../../auth-service';
-
+import { MatToolbarModule } from '@angular/material/toolbar';
 
 @Component({
   selector: 'app-layout',
   imports: [
     RouterOutlet,
-    Sidebarmenu
+    Sidebarmenu,
+    MatToolbarModule,
   ],
   templateUrl: './layout.html',
   styleUrl: './layout.scss',
@@ -16,6 +17,11 @@ import { AuthService } from '../../auth-service';
 export class Layout {
   private auth = inject(AuthService);
   private router = inject(Router);
+
+  currentUserInitials(): string {
+      const user = this.auth.currentUser();
+      return user ? user.name.substring(0, 2).toUpperCase() : '';
+    }
 
   logout() {
     this.auth.logout();

@@ -1,7 +1,17 @@
 <div class="layout">
-    <header class="header">
-        <button (click)="logout()">Cerrar sesión</button>
-    </header>
+    <mat-toolbar class="header">
+            <!-- <header class="header" > -->
+             <button (click)="logout()">Cerrar sesión</button>
+            <!-- <span>Sistema</span> -->
+
+            <!-- <span class="spacer"></span> -->
+
+            <div class="avatar">
+                {{ currentUserInitials() }}
+            </div>
+
+        <!-- </header> -->
+        </mat-toolbar>
     <aside class="sidebar">
         <app-sidebarmenu></app-sidebarmenu>
     </aside>
