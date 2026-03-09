@@ -5,11 +5,15 @@ export interface SessionUser {
   email: string
 }
 
+export interface userData extends SessionUser{
+  password: string
+}
+
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  mockUser: any  [] = [
+  mockUser: userData[] = [
     {id:1, name:'Estefania', email: 'admin@demo.com', password: '123456'},
     {id:2, name:'Jorge', email: 'user@demo.com', password: 'abcdef'},
   ]

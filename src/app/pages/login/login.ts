@@ -17,24 +17,41 @@ export class Login {
   private auth = inject(AuthService);
   private router = inject(Router)
 
+  loginError = false; // NUEVO
+  showPassword = false; // NUEVO
+
   form = this.fb.group({
-    email: ['',[Validators.required, Validators.email]],
-    password: ['',[Validators.required, Validators.min(6)]]
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6)]]
   });
 
-  onSubmit(){
-    if(this.form.invalid){
-      this.form.markAllAsDirty
+  get email() {
+    return this.form.controls.email;
+  }
+
+  get password() {
+    return this.form.controls.password;
+  }
+
+  togglePassword() { // NUEVO
+    this.showPassword = !this.showPassword;
+  }
+
+  onSubmit() {
+    if (this.form.invalid) {
+      this.form.markAllAsDirty();
       return
     }
-    console.log(this.form.value)
-    const { email, password } = this.form.getRawValue(); 
-    const valido = this.auth.login(email!,password!);
-    
-    if(valido){
-    this.router.navigateByUrl('/home');
-    return;
+
+    const { email, password } = this.form.getRawValue();
+    const valido = this.auth.login(email!, password!);
+
+    if (valido) {
+      this.loginError = false; // NUEVO
+      this.router.navigateByUrl('/home');
+      return;
     }
 
+    this.loginError = true; // NUEVO
   }
 }

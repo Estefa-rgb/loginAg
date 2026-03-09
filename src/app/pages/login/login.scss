@@ -249,6 +249,12 @@ input::placeholder {
   font-weight: 700;
 }
 
+.error{
+  color:#ff4d4f;
+  font-size:0.8rem;
+  margin-top:4px;
+}
+
 @media (max-width: 520px) {
   .login-card {
     padding: 1.5rem 1.1rem;
