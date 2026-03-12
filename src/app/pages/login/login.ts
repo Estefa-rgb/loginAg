@@ -2,12 +2,14 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../auth-service';
 import { Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 
 
 @Component({
   selector: 'app-login',
   imports: [
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatIconModule,
   ],
   templateUrl: './login.html',
   styleUrl: './login.scss',
@@ -38,10 +40,9 @@ export class Login {
   }
 
   onSubmit() {
-    if (this.form.invalid) {
-      this.form.markAllAsDirty();
-      return
-    }
+    // if (this.form.invalid) {
+    //   this.form.markAllAsDirty();
+    //   return
 
     const { email, password } = this.form.getRawValue();
     const valido = this.auth.login(email!, password!);

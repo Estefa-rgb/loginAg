@@ -27,6 +27,7 @@ export class Layout {
       const user = this.auth.currentUser();
       return user ? user.name.substring(0, 2).toUpperCase() : '';
     }
+    
 
   currentUserName(): string {
     const user = this.auth.currentUser();

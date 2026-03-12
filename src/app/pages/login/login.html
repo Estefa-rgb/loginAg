@@ -52,18 +52,22 @@
             autocomplete="current-password" formControlName="password" />
 
           <!-- CAMBIO: click -->
-          <button type="button" class="toggle-password" (click)="togglePassword()"
+          <button type="button" class="toggle-password" (click)="togglePassword()">
+            <mat-icon>{{showPassword ? "visibility" : "visibility_off"}}</mat-icon>
+          </button>
+
+          <!-- <button type="button" class="toggle-password" (click)="togglePassword()"
             aria-label="Mostrar u ocultar contrasena">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 
-              <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor"
-                stroke-width="1.8" />
-              @if (!showPassword) {
-              <path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              @if (showPassword) {
+                 <mat-icon>person</mat-icon>
+              } @else{
+                <mat-icon>VisibilityOff</mat-icon>
               }
               <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
             </svg>
-          </button>
+          </button> -->
         </div>
 
         @if (password.touched && password.invalid) {
